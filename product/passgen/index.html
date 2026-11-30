@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passgen - Password Generator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 0;
+      background: linear-gradient(135deg, #2c3e50, #1a2530);
+      color: white;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .content {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .main-content {
+      flex: 2;
+    }
+
+    .sidebar {
+      flex: 1;
+      background-color: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .feature-box {
+      background-color: white;
+      padding: 25px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    h2 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e8e8e8;
+    }
+
+    h3 {
+      color: #3498db;
+      margin: 15px 0 10px;
+    }
+
+    p {
+      margin-bottom: 15px;
+    }
+
+    ul {
+      list-style-type: none;
+      margin-bottom: 20px;
+    }
+
+    li {
+      padding: 8px 0;
+      padding-left: 30px;
+      position: relative;
+    }
+
+    li:before {
+      content: "✓ ";
+      position: absolute;
+      left: 0;
+      color: #2ecc71;
+      font-weight: bold;
+    }
+
+    pre {
+      background-color: #1e1e1e;
+      color: #dcdcdc;
+      padding: 15px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', Courier, monospace;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+
+    code {
+      font-family: 'Consolas', 'Courier New', Courier, monospace;
+      background-color: #eaeded;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #c0392b;
+    }
+
+    .download-btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background-color: #3498db;
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      margin: 20px 0;
+      transition: background-color 0.3s;
+    }
+
+    .download-btn:hover {
+      background-color: #2980b9;
+    }
+
+    .trial-info {
+      background-color: #fff8e1;
+      padding: 15px;
+      border-left: 4px solid #ffc107;
+      margin: 20px 0;
+      border-radius: 4px;
+    }
+
+    .legal-notice {
+      background-color: #ffebee;
+      padding: 20px;
+      border-left: 4px solid #f44336;
+      margin: 20px 0;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .screenshots {
+      padding: 30px;
+      background: #f8f9fa;
+      margin: 20px 0;
+      border-radius: 10px;
+    }
+
+    .screenshot-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .screenshot {
+      flex: 1;
+      min-width: 300px;
+      max-width: 350px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .screenshot:hover {
+      transform: translateY(-5px);
+    }
+
+    .screenshot img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .screenshot-caption {
+      padding: 15px;
+      background: white;
+      text-align: center;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 90%;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 8px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+    }
+
+    .lightbox-caption {
+      color: white;
+      text-align: center;
+      margin-top: 15px;
+      font-size: 1.2rem;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .close-btn:hover {
+      color: #fdbb2d;
+    }
+
+    .donation-section {
+      background: linear-gradient(to right, #fdbb2d, #b21f1f);
+      padding: 30px;
+      text-align: center;
+      color: white;
+      margin: 20px 0;
+      border-radius: 10px;
+    }
+
+    .donation-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .donation-text {
+      flex: 1;
+      min-width: 300px;
+      text-align: left;
+    }
+
+    .donation-image {
+      flex: 1;
+      min-width: 300px;
+      text-align: center;
+    }
+
+    .upi-placeholder {
+      width: 250px;
+      height: 250px;
+      background: linear-gradient(45deg, #ff6b6b, #ffa8a8);
+      margin: 0 auto;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      color: #7f8c8d;
+      font-size: 0.9rem;
+      border-top: 1px solid #e8e8e8;
+    }
+
+    @media (max-width: 768px) {
+      .content {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>Passgen</h1>
+      <p class="subtitle">Command-Line Password & Passphrase Generator</p>
+    </header>
+
+    <div class="content">
+      <div class="main-content">
+        <div class="feature-box">
+          <h2>Command Line Password Generation</h2>
+          <p>Passgen is an automation-friendly command-line tool that generates high-entropy passwords and passphrases
+            with detailed entropy metrics.</p>
+
+          <h3>Key Features & Options</h3>
+          <ul>
+            <li><strong>Command-Line Interface:</strong> Fast, automation-friendly execution.</li>
+            <li><strong>Word or Character Mode (<code>-chars</code>):</strong> Generate word-based passphrases (default)
+              or character strings.</li>
+            <li><strong>Custom Join Character (<code>-join</code>):</strong> Specify join separator character (default
+              space <code>" "</code>).</li>
+            <li><strong>Length Control (<code>-n</code>):</strong> Set number of words/characters to generate (default
+              10).</li>
+            <li><strong>Seed Word Support (<code>-seed</code>):</strong> Deterministic generation using a seed word.
+            </li>
+            <li><strong>Quiet Mode (<code>-q</code>):</strong> Suppress entropy metrics output for clean script
+              integration.</li>
+            <li><strong>Entropy Metrics Output:</strong> Displays pool size, bits per unit, total entropy, strength
+              rating, total possibilities, and estimated GPU cracking time.</li>
+          </ul>
+        </div>
+
+        <div class="feature-box">
+          <h2>CLI Usage & Options</h2>
+          <p>View available flags using <code>./passgen -h</code>:</p>
+          <pre>$ ./passgen -h
+Usage of ./passgen:
+  -chars
+    	Generate words if true. Characters if false.
+  -join string
+    	join character (default " ")
+  -n int
+    	number of words to generate in the password (default 10)
+  -q
+    	quiet mode: suppress entropy metrics output
+  -seed string
+    	seed word</pre>
+        </div>
+
+        <div class="feature-box">
+          <h2>Examples & Output Analysis</h2>
+
+          <h3>1. Passphrase Generation (Word Mode)</h3>
+          <p>Generating a 6-word passphrase with custom join character <code>"-"</code> and seed
+            <code>"123-two-bedroom-hall-kitchen"</code>:
+          </p>
+          <pre>$ ./bin/prod/passgen -n 6 -join "-" -seed "123-two-bedroom-hall-kitchen"
+condense-laboring-doorknob-blimp-salaried-astrology
+
+[Entropy Metrics]
+- Word Pool Size : 7776 words
+- Bits per Word  : 12.92 bits = log2(poolsize)
+- Total Entropy  : 77.55 bits (9.7 bytes key strength)
+- Strength       : Strong
+- Possibilities  : 221_073_919_720_733_425_008_640
+- GPU Cluster (1 Trillion guesses/sec) : 35.03 centuries
+
+Note: aim for atleast 80 to 128 bits of total entropy</pre>
+
+          <h3>2. Password Generation (Character Mode)</h3>
+          <p>Generating a 6-character string using the <code>-chars</code> flag and seed
+            <code>"123-two-bedroom-hall-kitchen"</code>:
+          </p>
+          <pre>$ ./bin/prod/passgen -n 6 -join "-" -seed "123-two-bedroom-hall-kitchen" -chars
+K-x-M-u-Y-T
+
+[Entropy Metrics]
+- Char Pool Size : 58 chars
+- Bits per char  : 5.86 bits = log2(poolsize)
+- Total Entropy  : 35.15 bits (4.4 bytes key strength)
+- Strength       : weak
+- Possibilities  : 38_068_692_543
+- GPU Cluster (1 Trillion guesses/sec) : Less than 1 second
+
+Note: aim for atleast 80 to 128 bits of total entropy</pre>
+        </div>
+
+        <div class="legal-notice">
+          <h3>Security Best Practices</h3>
+          <p>For optimal security, aim for <strong>at least 80 to 128 bits of total entropy</strong> when generating
+            passwords or passphrases.</p>
+          <p>The software is provided as-is without warranty or guarantee of any kind.</p>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <h2>Download & Usage</h2>
+        <p>Get Passgen for your platform and run directly from terminal.</p>
+
+        <div class="trial-info">
+          <p><strong>Command-Line Tool</strong></p>
+          <p>No installation required — download binary and execute.</p>
+        </div>
+
+        <a href="passgen.exe" class="download-btn">Download passgen (Windows)</a>
+        <a href="passgen-linux" class="download-btn">Download passgen (Linux)</a>
+
+        <h3>System Requirements</h3>
+        <p>Windows 10/11 (64-bit)</p>
+        <p>Linux (64-bit)</p>
+      </div>
+    </div>
+
+    <!-- Screenshots Section -->
+    <div class="screenshots">
+      <h2>Software Screenshots</h2>
+      <p>Click on any screenshot to view it in full size</p>
+      <div class="screenshot-gallery">
+        <div class="screenshot" onclick="openLightbox('passgen.PNG', 'Passgen Execution & Entropy Metrics')">
+          <img src="passgen.PNG" alt="Passgen Output Example">
+          <div class="screenshot-caption">
+            <p>Passgen Execution & Entropy Metrics</p>
+          </div>
+        </div>
+        <div class="screenshot" onclick="openLightbox('passgen-help.PNG', 'Passgen Help & CLI Flags')">
+          <img src="passgen-help.PNG" alt="Passgen Help Flags">
+          <div class="screenshot-caption">
+            <p>Passgen Help (-h)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Donation Section -->
+    <div class="donation-section">
+      <h2>Support Development</h2>
+      <div class="donation-content">
+        <div class="donation-text">
+          <p>If you find Passgen useful, please consider supporting development with a donation.</p>
+          <p>Scan the UPI QR code to contribute.</p>
+        </div>
+        <div class="donation-image">
+          <div class="upi-placeholder">
+            <img src="upi.png" alt="UPI QR Code" style="max-width: 100%; border-radius: 10px;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 Passgen. All rights reserved.</p>
+      <p>This software is provided "as is" without any warranties of any kind.</p>
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="close-btn" onclick="closeLightbox()">&times;</div>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Lightbox View">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    function openLightbox(imageSrc, caption) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      lightbox.style.display = 'flex';
+      lightboxImg.src = imageSrc;
+      lightboxCaption.textContent = caption;
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      lightbox.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+    document.getElementById('lightbox').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeLightbox();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+
+</html>
