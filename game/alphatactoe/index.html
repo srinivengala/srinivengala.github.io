@@ -332,6 +332,38 @@
             .content {
                 flex-direction: column;
             }
+
+            .coffee-btn {
+                display: block;
+                width: fit-content;
+                margin: 20px auto 0;
+            }
+        }
+
+        .playstore-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #2ecc71;
+            /* Google Play green */
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin: 15px 0 5px;
+            transition: background-color 0.3s;
+        }
+
+        .playstore-btn:hover {
+            background-color: #27ae60;
+        }
+
+        .review-note {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            text-align: center;
+            margin-bottom: 20px;
         }
     </style>
 </head>
@@ -360,7 +392,8 @@
                 <div class="legal-notice">
                     <h3>Important Notice</h3>
                     <p><!--<strong>Warning:</strong>--> If you hack the binary, Congratulations💐 you earned it. The
-                        copy is yours but please do not distribute it. Please support us.</p>
+                        copy is yours but please do not distribute it. You are encouraged to share with the world how
+                        you did it. If you enjoyed hacking this app, Tip the developer.</p>
                     <p>The software is provided as is without any warranty or guarantee for any purpose.</p>
                     <p>By downloading and using this software, you agree that the authors are not liable for any damages
                         or data loss resulting from the use of this software.</p>
@@ -379,12 +412,23 @@
             </div>
 
             <div class="sidebar">
-                <h2>Download Now</h2>
+
+                <h3>Android Version</h3>
+                <a href="https://play.google.com/store/apps/developer?id=VengalaTech" target="_blank"
+                    rel="noopener noreferrer" class="playstore-btn">
+                    Get it on Google Play
+                </a>
+                <!-- <p> <a href="https://play.google.com/store/apps/developer?id=VengalaTech">Get from Google Play Store</a>
+                </p> -->
+
+                <hr style="border: 0; border-top: 1px solid #e8e8e8; margin: 20px 0;">
+
+                <h3>PC Version</h3>
                 <p>Get your free trial of AlphaTacToe today!</p>
 
-                <div class="trial-info">
+                <!-- <div class="trial-info">
                     <p><strong>This free trial version will work until December 31, 2025</strong></p>
-                </div>
+                </div> -->
 
                 <a href="alphatactoe.exe" class="download-btn"
                     onclick="gtag('event', 'download', {'event_category': 'button', 'event_label': 'Download alphatactoe.exe'});">Download
@@ -404,11 +448,14 @@
             <div class="donation-content">
                 <div class="donation-text">
                     <p>If you find this software useful, please consider supporting our work with a donation. Your
-                        contribution helps us continue developing and improving education apps.</p>
-                    <p>Scan the UPI code to make a contribution.</p>
-                    <p>We are working on adding other payment methods</p>
+                        contribution helps us continue developing and improving Backup Manager.</p>
+                    <p>Scan the UPI code or click the button below to tip the developer via Razorpay:</p>
+                    <a href="https://razorpay.me/@sahishnu" target="_blank" rel="noopener noreferrer"
+                        class="coffee-btn"><i class="fas fa-coffee"></i>
+                        Tip the Developer (Razorpay)
+                    </a>
                     <!--<p>Scan the UPI code or click the button below to make a contribution. Every coffee counts!</p>
-                    <a href="#" class="coffee-btn"><i class="fas fa-coffee"></i> Buy Me a Coffee</a>-->
+                    <a href="#" class="coffee-btn"><i class="fas fa-coffee"></i> Tip the developer</a>-->
                 </div>
                 <div class="donation-image">
                     <!--<div class="upi-placeholder">

@@ -2,75 +2,253 @@
 <html lang="en">
 
 <head>
-  <title>Bootstrap Example</title>
+  <title>Srinivas - Software, Games & Classes</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+  <style>
+    body {
+      background-color: #f5f7fa;
+      color: #333;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .navbar-custom {
+      background-color: #1a2530;
+      border: none;
+      border-radius: 0;
+      margin-bottom: 0;
+    }
+
+    .navbar-custom .navbar-brand,
+    .navbar-custom .navbar-nav>li>a {
+      color: #ecf0f1;
+    }
+
+    .navbar-custom .navbar-nav>li>a:hover,
+    .navbar-custom .navbar-brand:hover {
+      color: #3498db;
+      background-color: transparent;
+    }
+
+    .navbar-custom .navbar-nav>.active>a,
+    .navbar-custom .navbar-nav>.active>a:hover,
+    .navbar-custom .navbar-nav>.active>a:focus {
+      background-color: #2c3e50;
+      color: #fff;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #2c3e50, #1a2530);
+      color: white;
+      padding: 60px 20px;
+      margin-bottom: 40px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero-banner h1 {
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+
+    .hero-banner .badge {
+      background-color: #3498db;
+      font-size: 14px;
+      vertical-align: middle;
+      margin-left: 8px;
+      padding: 6px 10px;
+    }
+
+    .hero-banner p {
+      font-size: 18px;
+      opacity: 0.9;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      color: #2c3e50;
+      font-weight: 600;
+      margin-bottom: 25px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e1e8ed;
+    }
+
+    .project-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid #3498db;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .project-card.service {
+      border-top-color: #2ecc71;
+    }
+
+    .project-card.utility {
+      border-top-color: #3498db;
+    }
+
+    .project-card.game {
+      border-top-color: #f39c12;
+    }
+
+    .project-card.security {
+      border-top-color: #9b59b6;
+    }
+
+    .project-card h3 {
+      margin-top: 10px;
+      color: #2c3e50;
+      font-weight: 600;
+    }
+
+    .project-card p {
+      color: #666;
+      min-height: 45px;
+      margin-bottom: 20px;
+    }
+
+    .tag-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background-color: #eef2f7;
+      color: #555;
+    }
+
+    .btn-visit {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 5px;
+    }
+
+    .btn-visit:hover {
+      background-color: #2980b9;
+      color: white;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 0;
+      margin-top: 40px;
+      color: #7f8c8d;
+      border-top: 1px solid #e1e8ed;
+      font-size: 13px;
+    }
+  </style>
 </head>
 
 <body>
 
-  <nav class="navbar navbar-default">
-    <div class="container-fluid">
+  <!-- Navigation -->
+  <nav class="navbar navbar-custom">
+    <div class="container">
       <div class="navbar-header">
         <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
+          <span class="icon-bar" style="background-color:#fff;"></span>
+          <span class="icon-bar" style="background-color:#fff;"></span>
+          <span class="icon-bar" style="background-color:#fff;"></span>
         </button>
-        <a class="navbar-brand" href="#">Srinivas</a>
+        <a class="navbar-brand" href="#"><strong>Sahishnu Labs</strong></a>
       </div>
       <div class="collapse navbar-collapse" id="myNavbar">
         <ul class="nav navbar-nav">
           <li class="active"><a href="#">Home</a></li>
-          <!-- <li class="dropdown">
-          <a class="dropdown-toggle" data-toggle="dropdown" href="#">Page 1 <span class="caret"></span></a>
-           <ul class="dropdown-menu">
-            <li><a href="#">Page 1-1</a></li>
-            <li><a href="#">Page 1-2</a></li>
-            <li><a href="#">Page 1-3</a></li>
-          </ul>
-        </li>
-        <li><a href="#">Page 2</a></li>
-        <li><a href="#">Page 3</a></li> -->
-          <li><a href="#">Pictures</a></li>
-        </ul>
-        <ul class="nav navbar-nav navbar-right">
-          <li><a href="#"><span class="glyphicon glyphicon-user"></span> Sign Up</a></li>
-          <li><a href="#"><span class="glyphicon glyphicon-log-in"></span> Login</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="mailto:srinivengala@gmail.com">Contact</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <div>
-    <ol class="breadcrumb">
-      <li><a href="#">Home</a></li>
-      <li><a href="#">Private</a></li>
-      <li><a href="#">Pictures</a></li>
-      <li class="active">Vacation</li>
-    </ol>
+  <!-- Hero Section -->
+  <div class="hero-banner">
+    <div class="container">
+      <h1>Welcome to My Page <span class="badge">New</span></h1>
+      <p>Explore my command-line utilities, flash-friendly backup tools, educational games, and 1-on-1 Golang
+        programming sessions.</p>
+    </div>
   </div>
 
+  <!-- Main Content -->
+  <div class="container" id="projects">
+    <h2 class="section-title">Featured Projects & Services</h2>
 
-  <divs>
-    <div class="jumbotron">
-      <div class="container">
-        <h1>Welcome to my page<span class="badge">new</span></h1>
+    <div class="row">
+      <!-- Go Programming Classes -->
+      <div class="col-sm-6">
+        <div class="project-card service">
+          <span class="tag-label">1-on-1 Remote Training</span>
+          <h3><span class="glyphicon glyphicon-education text-success"></span> Go Programming Classes</h3>
+          <p>Fun, interactive 1-on-1 live remote sessions to master Golang fundamentals, pointers, concurrency, and
+            real-world CLI/API projects.</p>
+          <a href="https://srinivengala.github.io/service/go-programming/" class="btn btn-visit">Explore Classes
+            &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Passgen -->
+      <div class="col-sm-6">
+        <div class="project-card security">
+          <span class="tag-label">CLI Security Tool</span>
+          <h3><span class="glyphicon glyphicon-lock text-primary"></span> Passgen</h3>
+          <p>Automation-friendly command-line password and passphrase generator with detailed entropy metrics and GPU
+            cracking time estimates.</p>
+          <a href="https://srinivengala.github.io/product/passgen/" class="btn btn-visit">View Passgen &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Backup Manager -->
+      <div class="col-sm-6">
+        <div class="project-card utility">
+          <span class="tag-label">Desktop & CLI Utility</span>
+          <h3><span class="glyphicon glyphicon-hdd text-info"></span> Backup Manager</h3>
+          <p>Flash-memory friendly, Git-like block-based backup utility for USB drives and SSDs that only writes changed
+            file blocks.</p>
+          <a href="https://srinivengala.github.io/backupmgr/" class="btn btn-visit">View Backup Manager &rarr;</a>
+        </div>
+      </div>
+
+      <!-- AlphaTacToe -->
+      <div class="col-sm-6">
+        <div class="project-card game">
+          <span class="tag-label">Educational Game</span>
+          <h3><span class="glyphicon glyphicon-knight text-warning"></span> Game AlphaTacToe</h3>
+          <p>An interactive Tic-Tac-Toe style game designed to introduce and teach English alphabets in a fun, engaging
+            way.</p>
+          <a href="https://srinivengala.github.io/game/alphatactoe/" class="btn btn-visit">Play AlphaTacToe &rarr;</a>
+        </div>
       </div>
     </div>
-    <div class="row">
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://srinivengala.github.io/backupmgr/">Backup
-        Manager</a><br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://srinivengala.github.io/game/alphatactoe/">Game
-        Alphatactoe</a><br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://srinivengala.github.io/product/passgen/">page under
-        construction:
-        Passgen</a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Srinivas. All rights reserved. | Contact: <a
+          href="mailto:srinivengala@gmail.com">srinivengala@gmail.com</a></p>
     </div>
-    </div>
+  </footer>
 
 </body>
 
