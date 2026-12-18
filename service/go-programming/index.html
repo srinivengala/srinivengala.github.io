@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Go (Golang) - Fun 1-on-1 Remote Classes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #2c3e50, #1a2530);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .main-content {
+            flex: 2;
+        }
+
+        .sidebar {
+            flex: 1;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+
+        .feature-box {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8e8e8;
+        }
+
+        h3 {
+            color: #3498db;
+            margin: 15px 0 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style-type: none;
+            margin-bottom: 20px;
+        }
+
+        li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        ol li {
+            padding-left: 5px;
+        }
+
+        ol li:before {
+            content: none;
+        }
+
+        .cta-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #3498db;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin: 20px 0;
+            transition: background-color 0.3s;
+        }
+
+        .cta-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .highlight-info {
+            background-color: #fff8e1;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .fun-notice {
+            background-color: #e8f4fd;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* Donation / Tip Section */
+        .donation-section {
+            background: linear-gradient(to right, #fdbb2d, #b21f1f);
+            padding: 30px;
+            text-align: center;
+            color: white;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .donation-section h2 {
+            color: white;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .donation-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .donation-text {
+            flex: 1;
+            min-width: 300px;
+            text-align: left;
+        }
+
+        .donation-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .upi-placeholder {
+            width: 220px;
+            height: 220px;
+            background: rgba(255, 255, 255, 0.15);
+            margin: 0 auto;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .upi-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .coffee-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #fdbb2d;
+            color: #5a3807;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            margin-top: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .coffee-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #e8e8e8;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+
+            .coffee-btn {
+                display: block;
+                width: fit-content;
+                margin: 20px auto 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Go (Golang) Programming</h1>
+            <p class="subtitle">Fun, Interactive 1-on-1 Remote Classes</p>
+        </header>
+
+        <div class="content">
+            <div class="main-content">
+                <div class="feature-box">
+                    <h2>Master Go Without the Boring Lectures</h2>
+                    <p>Forget dry slides and endless theory! Learn Go by building real, working software right from day
+                        one in personalized 1-on-1 live remote sessions.</p>
+                    <p>Whether you're picking up your very first backend language or leveling up from Python, Java, or
+                        Node.js, we go at <strong>your exact pace</strong>—with plenty of coding laughs along the way.
+                    </p>
+                    <p>We will create some interesting simulation programs</p>
+
+                    <h3>What We'll Build & Master</h3>
+                    <ul>
+                        <li><strong>Go Fundamentals:</strong> Variables, structs, slices, maps, and clean idiomatic code
+                        </li>
+                        <li><strong>Pointers & Interfaces:</strong> Demystified with simple, real-world analogies (zero
+                            headaches!)</li>
+                        <li><strong>Concurrency Magic:</strong> Goroutines, channels, and mutexes made super intuitive
+                        </li>
+                        <li><strong>Real-World Projects:</strong> Build fast CLI tools, REST APIs, and concurrent web
+                            scrapers</li>
+                        <li><strong>Testing & Debugging:</strong> Write rock-solid unit tests and profile your code like
+                            a pro</li>
+                    </ul>
+                </div>
+
+                <div class="fun-notice">
+                    <h3>Why 1-on-1 Remote Learning Rocks</h3>
+                    <p>No getting lost in a crowded batch of 50 students! Ask "silly" questions freely, pair-program
+                        live on your screen, debug errors together in real time, and customize the syllabus around
+                        projects you actually care about.</p>
+                </div>
+
+                <div class="feature-box">
+                    <h2>How It Works</h2>
+                    <ol>
+                        <li>Drop an email to say hello and share your current coding background</li>
+                        <li>We pick a flexible schedule and fee plan that works for you</li>
+                        <li>Hop on a remote screen-share session and start writing Go code!</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <h2>Join a Class</h2>
+                <p>Ready to start your Golang adventure?</p>
+
+                <div class="highlight-info">
+                    <p><strong>1-on-1 Live Remote Sessions</strong><br>Tailored to beginners & experienced devs alike.
+                    </p>
+                </div>
+
+                <h3>Schedule & Fees</h3>
+                <p>Flexible weekday or weekend slots available.</p>
+                <p>For class schedules, syllabus details, and fee structure, please reach out directly:</p>
+                <p><strong>Email:</strong><br><a href="mailto:srinivengala@gmail.com"
+                        style="color: #3498db; font-weight: bold;">srinivengala@gmail.com</a></p>
+
+                <a href="mailto:srinivengala@gmail.com?subject=Go%20Programming%201-on-1%20Classes%20-%20Schedule%20%26%20Fees"
+                    class="cta-btn">Email for Schedule & Fees</a>
+
+                <h3>Prerequisites</h3>
+                <p>A computer (Windows, Linux, or Mac)</p>
+                <p>Stable internet connection</p>
+                <p>Curiosity & willingness to have fun coding!</p>
+            </div>
+        </div>
+
+        <!-- Tip the Instructor Section -->
+        <div class="donation-section">
+            <h2>Enjoying the Lessons?</h2>
+            <div class="donation-content">
+                <div class="donation-text">
+                    <p>If you loved a session, cracked a tough concurrency bug, or simply want to support my teaching
+                        work, feel free to leave a tip!</p>
+                    <p>Scan the UPI code or click the button below to tip the instructor via Razorpay:</p>
+                    <a href="https://razorpay.me/@sahishnu" target="_blank" rel="noopener noreferrer"
+                        class="coffee-btn"><i class="fas fa-coffee"></i> Tip the Instructor (Razorpay)</a>
+                </div>
+                <div class="donation-image">
+                    <div class="upi-placeholder">
+                        <img src="upi.png" alt="UPI QR Code" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 Go Programming 1-on-1 Classes. All rights reserved.</p>
+            <p>Questions? Write anytime to srinivengala@gmail.com</p>
+        </footer>
+    </div>
+</body>
+
+</html>
